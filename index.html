@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClearBg</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <i class="ti ti-layers-subtract"></i> Clear<span>Bg</span>
+      </div>
+      <div id="file-info" class="file-info"></div>
+      <div class="nav-actions" id="nav-actions" style="display: none">
+        <button class="btn-text" id="btn-reset">Annuler</button>
+        <button class="btn-primary" id="btn-download">
+          <i class="ti ti-download"></i> Exporter en PNG
+        </button>
+      </div>
+    </nav>
+
+    <main class="workspace">
+      <!-- Zone de dépôt (Initiale) -->
+      <div class="upload-container" id="drop-zone">
+        <div class="upload-box">
+          <div class="icon-stack">
+            <i class="ti ti-cloud-upload"></i>
+          </div>
+          <h2>Supprimer le fond noir</h2>
+          <p>Glissez votre image ou <span>parcourez vos fichiers</span></p>
+          <small>Supporte PNG, JPG, WEBP • Max 10MB</small>
+        </div>
+        <input type="file" id="file-input" hidden accept="image/*" />
+      </div>
+
+      <!-- Éditeur (Masqué par défaut) -->
+      <div class="editor-view" id="editor-view" style="display: none">
+        <div class="sidebar">
+          <div class="control-group">
+            <label>Précision du détourage</label>
+            <div class="slider-box">
+              <div class="slider-header">
+                <span>Seuil de noir</span>
+                <b id="thresh-val">40</b>
+              </div>
+              <input type="range" id="threshold" min="0" max="255" value="40" />
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-header">
+                <span>Lissage des bords</span>
+                <b id="feather-val">5</b>
+              </div>
+              <input type="range" id="feather" min="0" max="30" value="5" />
+            </div>
+          </div>
+
+          <div class="hint">
+            <i class="ti ti-info-circle"></i>
+            Ajustez le seuil si des parties de l'objet disparaissent.
+          </div>
+        </div>
+
+        <div class="canvas-area">
+          <div class="preview-container">
+            <div class="preview-wrapper">
+              <span class="badge">Résultat</span>
+              <div class="transparency-grid">
+                <img id="img-result" alt="Résultat" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <canvas id="canvas" style="display: none"></canvas>
+    <script src="script.js"></script>
+  </body>
+</html>

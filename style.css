@@ -1,0 +1,231 @@
+:root {
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+  overflow: hidden; /* Pour un look "App" */
+}
+
+/* Navbar */
+.navbar {
+  height: 64px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 100;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo i {
+  color: var(--brand);
+  font-size: 1.5rem;
+}
+.logo span {
+  color: var(--brand);
+}
+
+/* Workspace Layout */
+.workspace {
+  height: calc(100vh - 64px);
+  display: flex;
+  position: relative;
+}
+
+/* Upload Area */
+.upload-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.upload-box {
+  width: 100%;
+  max-width: 500px;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: 24px;
+  padding: 60px 40px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.upload-box:hover {
+  border-color: var(--brand);
+  background: #f0f7ff;
+}
+.icon-stack {
+  width: 64px;
+  height: 64px;
+  background: #eff6ff;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+.icon-stack i {
+  font-size: 32px;
+  color: var(--brand);
+}
+.upload-box h2 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+.upload-box p {
+  color: var(--text-muted);
+}
+.upload-box span {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* Editor View */
+.editor-view {
+  display: flex;
+  width: 100%;
+}
+
+.sidebar {
+  width: 320px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.canvas-area {
+  flex: 1;
+  background: #f1f5f9;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Contrôles */
+.control-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  display: block;
+}
+.slider-box {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+}
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+}
+.slider-header b {
+  color: var(--brand);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--brand);
+}
+
+/* Preview Image */
+.preview-wrapper {
+  position: relative;
+  background: white;
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.badge {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  background: var(--brand);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+.transparency-grid {
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  background-image: repeating-conic-gradient(
+    #e2e8f0 0% 25%,
+    transparent 0% 50%
+  );
+  background-size: 20px 20px;
+}
+#img-result {
+  max-width: 100%;
+  max-height: 70vh;
+  display: block;
+}
+
+/* Boutons */
+.btn-primary {
+  background: var(--brand);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+.btn-primary:hover {
+  background: var(--brand-hover);
+}
+.btn-text {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: 500;
+}
+.btn-text:hover {
+  color: var(--text-main);
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+  line-height: 1.4;
+}
